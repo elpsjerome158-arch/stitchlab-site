@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" fill="none">
+  <defs>
+    <clipPath id="shade">
+      <path d="M200 120 H310 V340 H150 V220 C170 180 180 140 200 120 Z"/>
+    </clipPath>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse">
+      <path d="M0 5 L5 0" stroke="#EDE6D6" stroke-width="0.5"/>
+    </pattern>
+  </defs>
+
+  <rect x="16" y="16" width="368" height="528" stroke="#EDE6D6" stroke-width="1.15"/>
+  <rect x="24" y="24" width="352" height="512" stroke="#EDE6D6" stroke-width="0.45" opacity="0.65"/>
+  <path stroke="#C8102E" stroke-width="1.25" d="M16 40 V16 H40 M360 16 H384 V40 M384 520 V544 H360 M40 544 H16 V520"/>
+
+  <g stroke="#EDE6D6" stroke-width="1.15">
+    <circle cx="168" cy="108" r="42"/>
+    <ellipse cx="168" cy="108" rx="42" ry="15"/>
+    <ellipse cx="168" cy="108" rx="16" ry="42"/>
+    <ellipse cx="168" cy="108" rx="30" ry="42"/>
+    <path d="M128 108 H208" stroke-opacity="0.65"/>
+    <circle cx="168" cy="108" r="48" stroke-opacity="0.3"/>
+  </g>
+
+  <path stroke="#EDE6D6" stroke-width="1.2" d="M150 148 C132 170 128 198 146 214"/>
+  <path stroke="#EDE6D6" stroke-width="1.15" d="M142 156 C150 148 160 146 166 152"/>
+
+  <!-- profile, facing left, nose toward the sphere -->
+  <path stroke="#EDE6D6" stroke-width="1.35" stroke-linejoin="round" d="
+    M236 300
+    L248 214
+    C254 186 252 160 236 142
+    C224 128 206 118 190 122
+    C172 126 160 140 156 156
+    C152 168 154 176 146 184
+    L132 196
+    L148 206
+    C142 214 144 224 154 230
+    C150 240 156 252 170 258
+    C188 266 210 264 226 252
+    L236 246"/>
+  <path stroke="#EDE6D6" stroke-width="1.1" d="M196 168 C188 164 184 170 188 176"/>
+  <path stroke="#EDE6D6" stroke-width="1" d="M214 150 C222 142 236 146 240 160 C244 172 234 168 226 160"/>
+  <path stroke="#EDE6D6" stroke-width="1" d="M228 176 C236 170 246 176 244 188 C242 198 232 196 226 188"/>
+
+  <path stroke="#EDE6D6" stroke-width="1.2" d="M214 292 C186 312 150 308 132 286"/>
+  <path stroke="#EDE6D6" stroke-width="1.2" d="M248 286 C270 300 292 292 304 270"/>
+  <path stroke="#EDE6D6" d="M128 300 C160 332 250 336 300 292"/>
+  <path stroke="#EDE6D6" stroke-opacity="0.75" d="M140 318 C176 348 246 350 292 316"/>
+  <path stroke="#EDE6D6" stroke-opacity="0.55" d="M156 334 C186 358 236 358 274 332"/>
+
+  <g clip-path="url(#shade)" opacity="0.4">
+    <rect x="180" y="120" width="140" height="230" fill="url(#hatch)"/>
+  </g>
+
+  <path stroke="#EDE6D6" stroke-width="1.15" d="M118 392 H286"/>
+  <path stroke="#EDE6D6" d="M108 406 H296 M126 406 V428 H278 V406"/>
+  <path stroke="#EDE6D6" stroke-opacity="0.4" d="M140 414 H264 M148 420 H256"/>
+
+  <g fill="#EDE6D6">
+    <rect x="46" y="500" width="10" height="2"/>
+    <rect x="46" y="500" width="2" height="7"/>
+    <rect x="46" y="505" width="10" height="2"/>
+    <rect x="54" y="505" width="2" height="8"/>
+    <rect x="46" y="511" width="10" height="2"/>
+    <rect x="60" y="500" width="2" height="13"/>
+    <rect x="60" y="511" width="8" height="2"/>
+  </g>
+  <path stroke="#C8102E" stroke-width="1" d="M46 522 H78"/>
+</svg>

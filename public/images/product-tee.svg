@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" fill="none">
+  <ellipse cx="200" cy="458" rx="92" ry="10" fill="#EDE6D6" opacity="0.08"/>
+  <path fill="#141210" stroke="#EDE6D6" stroke-width="1.7" stroke-linejoin="round" fill-rule="evenodd" d="
+    M158 96
+    L86 128
+    L52 196
+    L96 214
+    L122 158
+    L134 412
+    Q200 428 266 412
+    L278 158
+    L304 214
+    L348 196
+    L314 128
+    L242 96
+    Q200 132 158 96
+    Z
+    M176 112
+    Q200 146 224 112
+    Q200 128 176 112
+    Z"/>
+  <path stroke="#C8102E" stroke-width="3" stroke-linecap="round" d="M180 116 Q200 140 220 116"/>
+  <path stroke="#EDE6D6" stroke-opacity="0.55" stroke-dasharray="2 3" d="M122 168 L138 400 M278 168 L262 400"/>
+  <path stroke="#EDE6D6" stroke-opacity="0.7" d="M148 398 H252"/>
+  <g fill="#EDE6D6">
+    <rect x="168" y="196" width="12" height="2.4"/>
+    <rect x="168" y="196" width="2.4" height="9"/>
+    <rect x="168" y="203" width="12" height="2.4"/>
+    <rect x="177.6" y="203" width="2.4" height="10.4"/>
+    <rect x="168" y="211" width="12" height="2.4"/>
+    <rect x="186" y="196" width="2.4" height="18"/>
+    <rect x="186" y="211" width="10" height="2.4"/>
+  </g>
+  <path stroke="#EDE6D6" stroke-opacity="0.45" d="M70 188 H98 M302 188 H330"/>
+</svg>

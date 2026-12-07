@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="70 0 500 450" fill="none">
+  <defs>
+    <clipPath id="slabTop">
+      <polygon points="320,28 520,78 320,128 120,78"/>
+    </clipPath>
+    <clipPath id="slabMid">
+      <polygon points="320,168 520,218 320,268 120,218"/>
+    </clipPath>
+    <clipPath id="slabLow">
+      <polygon points="320,308 520,358 320,408 120,358"/>
+    </clipPath>
+    <linearGradient id="redTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E23B4E"/>
+      <stop offset="1" stop-color="#A10E24"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="320" cy="432" rx="180" ry="16" fill="#EDE6D6" opacity="0.06"/>
+
+  <!-- foundation, drawn first so it sits at the back of the stack visually under the others -->
+  <polygon points="320,308 520,358 520,376 320,426 120,376 120,358" fill="#C4B8A4"/>
+  <polygon points="120,358 320,408 320,426 120,376" fill="#B7AB96"/>
+  <polygon points="320,408 520,358 520,376 320,426" fill="#A89C88"/>
+  <g clip-path="url(#slabLow)">
+    <polygon points="320,308 520,358 320,408 120,358" fill="#EDE6D6"/>
+    <g stroke="#1A120C" stroke-width="0.7" opacity="0.45">
+      <path d="M140 370 H500 M150 384 H490 M160 398 H480"/>
+    </g>
+    <g stroke="#1A120C" transform="translate(292 352)">
+      <circle cx="28" cy="10" r="9" fill="none"/>
+      <ellipse cx="28" cy="10" rx="9" ry="3" fill="none"/>
+      <path d="M28 1 V19 M19 10 H37" fill="none"/>
+      <path d="M16 28 C22 22 34 22 40 28" fill="none"/>
+    </g>
+  </g>
+  <polygon points="320,308 520,358 320,408 120,358" stroke="#1A120C" stroke-opacity="0.35"/>
+
+  <!-- the look -->
+  <polygon points="320,168 520,218 520,236 320,286 120,236 120,218" fill="#7A0C1C"/>
+  <polygon points="120,218 320,268 320,286 120,236" fill="#8E1022"/>
+  <polygon points="320,268 520,218 520,236 320,286" fill="#5C0A16"/>
+  <g clip-path="url(#slabMid)">
+    <polygon points="320,168 520,218 320,268 120,218" fill="url(#redTop)"/>
+    <path stroke="#EDE6D6" stroke-opacity="0.35" d="M150 214 H490 M160 230 H480 M170 246 H470"/>
+    <g transform="translate(292 196)" stroke="#EDE6D6" stroke-width="1.3" fill="none">
+      <path d="M18 8 L8 16 L6 36 L14 40 L20 28 L22 48 H42 L44 28 L50 40 L58 36 L56 16 L46 8 Q32 16 18 8 Z"/>
+    </g>
+  </g>
+  <polygon points="320,168 520,218 320,268 120,218" stroke="#EDE6D6" stroke-opacity="0.35"/>
+
+  <!-- ticket / runway -->
+  <polygon points="320,28 520,78 520,96 320,146 120,96 120,78" fill="#0A0A0A"/>
+  <polygon points="120,78 320,128 320,146 120,96" fill="#141414"/>
+  <polygon points="320,128 520,78 520,96 320,146" fill="#050505"/>
+  <g clip-path="url(#slabTop)">
+    <polygon points="320,28 520,78 320,128 120,78" fill="#1A1A1A"/>
+    <g stroke="#EDE6D6" stroke-opacity="0.18">
+      <path d="M150 70 H490 M140 86 H500 M150 102 H490 M160 118 H480"/>
+      <path d="M220 50 V120 M280 40 V124 M360 40 V124 M420 50 V120"/>
+    </g>
+    <path stroke="#EDE6D6" stroke-width="1.6" d="M320 40 V116"/>
+    <g stroke="#C8102E" stroke-width="2" stroke-linecap="round">
+      <path d="M300 52 H312 M328 52 H340"/>
+      <path d="M300 70 H312 M328 70 H340"/>
+      <path d="M300 88 H312 M328 88 H340"/>
+      <path d="M300 106 H312 M328 106 H340"/>
+    </g>
+  </g>
+  <polygon points="320,28 520,78 320,128 120,78" stroke="#EDE6D6" stroke-opacity="0.45"/>
+  <path stroke="#C8102E" stroke-width="1.4" d="M120 78 L320 128 L520 78"/>
+</svg>
