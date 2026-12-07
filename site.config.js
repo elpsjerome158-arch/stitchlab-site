@@ -14,6 +14,21 @@
 export const SHOP_URL = "#shop-coming-soon";
 
 /**
+ * Optional Shopify product URLs, keyed by the id in src/products.js.
+ * Leave a value empty to use SHOP_URL. Example:
+ *   "atlas-tee": "https://your-store.myshopify.com/products/atlas-tee",
+ */
+export const PRODUCT_URLS = {
+  "atlas-tee": "",
+  "monogram-tee": "",
+  "cargo-pant": "",
+  "track-pant": "",
+  "racing-jacket": "",
+  "sl-hoodie": "",
+  "sl-cap": "",
+};
+
+/**
  * Optional production origin, with no trailing slash.
  * Example: "https://stitchlab.com"
  * When set, the page uses it for the Open Graph image URL.

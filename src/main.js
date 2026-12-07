@@ -1,4 +1,5 @@
-import { SHOP_URL, SITE_URL } from "../site.config.js";
+import { PRODUCT_URLS, SHOP_URL, SITE_URL } from "../site.config.js";
+import { initRack } from "./rack.js";
 
 const shopUrl = (SHOP_URL || "#shop-coming-soon").trim() || "#shop-coming-soon";
 const external = /^https?:\/\//i.test(shopUrl);
@@ -18,6 +19,8 @@ document.querySelectorAll("[data-shop-link]").forEach((link) => {
 if (shopUrl !== "#shop-coming-soon") {
   document.getElementById("shop-coming-soon")?.setAttribute("hidden", "");
 }
+
+initRack({ shopUrl, productUrls: PRODUCT_URLS });
 
 if (SITE_URL) {
   const origin = SITE_URL.replace(/\/$/, "");

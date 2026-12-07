@@ -13,6 +13,8 @@
     "@fontsource/space-grotesk": "^5.2.10"
   },
   "devDependencies": {
+    "opentype.js": "^2.0.0",
+    "sharp": "^0.35.6",
     "vite": "^8.4.0"
   }
 }

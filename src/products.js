@@ -1,0 +1,224 @@
+/**
+ * StitchLab drop 01.
+ * Prices are placeholders. Set `url` on a product, or PRODUCT_URLS in
+ * site.config.js, when that Shopify product exists. An empty url uses SHOP_URL.
+ */
+export const products = [
+  {
+    id: "atlas-tee",
+    name: "Atlas Tee",
+    collection: "shirts",
+    price: 32,
+    url: "",
+    shape: "tee",
+    hang: "hanger",
+    description:
+      "A heavyweight tee in black or racing red. The chest carries a small StitchLab mark. The black one has an engraved figure on the back. Relaxed unisex cut.",
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    views: [
+      { id: "front", label: "Front" },
+      { id: "back", label: "Back" },
+    ],
+    variants: [
+      {
+        id: "black",
+        name: "Black",
+        swatch: "#161616",
+        images: {
+          front: { file: "shirt-black-tee-front", w: 949, h: 1200 },
+          back: { file: "shirt-black-tee-back", w: 941, h: 1200 },
+        },
+      },
+      {
+        id: "red",
+        name: "Racing red",
+        swatch: "#C8102E",
+        images: {
+          front: { file: "shirt-red-tee-front", w: 945, h: 1200 },
+        },
+      },
+    ],
+  },
+  {
+    id: "monogram-tee",
+    name: "SL Monogram Tee",
+    collection: "shirts",
+    price: 32,
+    url: "",
+    shape: "tee",
+    hang: "hanger",
+    description:
+      "Cream tee with a small red SL on the chest and the mark again on the back. The quiet piece in the first drop.",
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    views: [
+      { id: "front", label: "Front" },
+      { id: "back", label: "Back" },
+    ],
+    variants: [
+      {
+        id: "cream",
+        name: "Cream",
+        swatch: "#EDE6D6",
+        images: {
+          front: { file: "shirt-cream-tee-front", w: 948, h: 1200 },
+          back: { file: "shirt-cream-tee-back", w: 951, h: 1200 },
+        },
+      },
+    ],
+  },
+  {
+    id: "cargo-pant",
+    name: "Workshop Cargo Pant",
+    collection: "pants",
+    price: 78,
+    url: "",
+    shape: "pant",
+    hang: "hanger",
+    description:
+      "Black cargo pant with a small red patch. Built like workwear, cut so it can leave the shop and walk a local runway.",
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    views: [
+      { id: "front", label: "Front" },
+      { id: "back", label: "Back" },
+    ],
+    variants: [
+      {
+        id: "black",
+        name: "Black",
+        swatch: "#161616",
+        images: {
+          front: { file: "pants-black-cargo-front", w: 610, h: 1200 },
+          back: { file: "pants-black-cargo-back", w: 612, h: 1200 },
+        },
+      },
+    ],
+  },
+  {
+    id: "track-pant",
+    name: "Pit Lane Track Pant",
+    collection: "pants",
+    price: 72,
+    url: "",
+    shape: "pant",
+    hang: "hanger",
+    description:
+      "Racing-red track pant with a side stripe and an SL patch. A straight leg, not a skinny one.",
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    views: [
+      { id: "front", label: "Front" },
+      { id: "back", label: "Back" },
+    ],
+    variants: [
+      {
+        id: "red",
+        name: "Racing red",
+        swatch: "#C8102E",
+        images: {
+          front: { file: "pants-red-racing-front", w: 558, h: 1200 },
+          back: { file: "pants-red-racing-back", w: 555, h: 1200 },
+        },
+      },
+    ],
+  },
+  {
+    id: "racing-jacket",
+    name: "Racing Work Jacket",
+    collection: "jackets",
+    price: 148,
+    preorder: true,
+    url: "",
+    shape: "jacket",
+    hang: "hanger",
+    description:
+      "The red racing jacket. Ribbed collar and cuffs, an SL patch, a statue plate, and a checkered sleeve mark. Short preorder. It ships when that run is finished, and the shop will say so before you pay.",
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    views: [
+      { id: "front", label: "Front" },
+      { id: "back", label: "Back" },
+    ],
+    variants: [
+      {
+        id: "red",
+        name: "Racing red",
+        swatch: "#C8102E",
+        images: {
+          front: { file: "jacket-red-racing-front", w: 956, h: 1200 },
+          back: { file: "jacket-red-racing-back", w: 953, h: 1200 },
+        },
+      },
+    ],
+  },
+  {
+    id: "sl-hoodie",
+    name: "SL Hoodie",
+    collection: "jackets",
+    price: 72,
+    url: "",
+    shape: "hoodie",
+    hang: "hanger",
+    description:
+      "Black hoodie with StitchLab on the chest and a large SL on the back. The layer between a Tuesday and a show night.",
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    views: [
+      { id: "front", label: "Front" },
+      { id: "back", label: "Back" },
+    ],
+    variants: [
+      {
+        id: "black",
+        name: "Black",
+        swatch: "#161616",
+        images: {
+          front: { file: "jacket-black-hoodie-front", w: 936, h: 1200 },
+          back: { file: "jacket-black-hoodie-back", w: 933, h: 1200 },
+        },
+      },
+    ],
+  },
+  {
+    id: "sl-cap",
+    name: "SL Cap",
+    collection: "hats",
+    price: 36,
+    url: "",
+    shape: "cap",
+    hang: "shelf",
+    description:
+      "Black cap with a raised red SL on the front. One size, adjustable. The red StitchLab cap is the same shape in the other color.",
+    sizes: ["One size"],
+    views: [
+      { id: "front", label: "Front" },
+      { id: "side", label: "Side" },
+    ],
+    variants: [
+      {
+        id: "black",
+        name: "Black",
+        swatch: "#161616",
+        images: {
+          front: { file: "cap-black-front", w: 1239, h: 1200 },
+          side: { file: "cap-black-side", w: 1390, h: 1200 },
+        },
+      },
+      {
+        id: "red",
+        name: "Racing red",
+        label: "StitchLab Cap",
+        swatch: "#C8102E",
+        images: {
+          front: { file: "cap-red-front", w: 1183, h: 1200 },
+          side: { file: "cap-red-side", w: 1334, h: 1200 },
+        },
+      },
+    ],
+  },
+];
+
+export function priceLabel(product) {
+  const amount = `$${product.price}`;
+  return product.preorder ? `${amount} · Preorder` : amount;
+}
+
+export function findProduct(id) {
+  return products.find((product) => product.id === id) || null;
+}

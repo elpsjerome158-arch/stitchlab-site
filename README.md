@@ -2,7 +2,7 @@
 
 A static brand site for StitchLab, a faith-rooted clothing label in Conway, Arkansas. The clothes are sold by StitchLab LLC. Local runway shows help fund a separate foundation and its programs for kids.
 
-The page is black, cream, and racing red, set like a control panel: a full-screen hero, a drop list, a marquee, a collection grid, the runway, the mission, and a short FAQ. There is no backend. Shop links all read one setting, and the newsletter keeps an address in the browser only until a real list exists.
+The page is black, cream, and racing red, with mustard gold in the logo wall. It has a full-screen hero, a clothing rack for the drop, the runway, the mission, a logo wall, and a short FAQ. There is no backend. Shop links read `site.config.js`, and the newsletter keeps an address in the browser only until a real list exists.
 
 ## Run it
 
@@ -37,6 +37,14 @@ export const SHOP_URL = "https://your-store.myshopify.com";
 Refresh if you are running `npm run dev`. Rebuild and redeploy if the site is already published. External links open in a new tab.
 
 `SITE_URL` in the same file is optional. Set it to the live origin, with no trailing slash, when you want the Open Graph image to use an absolute URL.
+
+Per-product Shopify links live in `PRODUCT_URLS` in that same file, keyed by the ids in `src/products.js` (`atlas-tee`, `monogram-tee`, `cargo-pant`, `track-pant`, `racing-jacket`, `sl-hoodie`, `sl-cap`). An empty value uses `SHOP_URL`. Names, prices, photos, and variants are edited in `src/products.js`.
+
+## Pictures and logos
+
+Garment photos are in `public/images/products/`. Each view has a desktop `.webp`, a smaller `-sm.webp` for phones, and a `.png` fallback. Replace all three if you swap a photo, and keep the filename the data file expects.
+
+Wordmarks are outlined SVGs in `public/images/logos/`. Every file spells StitchLab. The wide-caps files use `STITCHLAB`. The favicon stays the SL monogram.
 
 ## Swap the pictures
 
