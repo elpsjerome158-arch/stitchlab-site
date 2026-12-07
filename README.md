@@ -18,7 +18,7 @@ npm run build
 npm run preview
 ```
 
-`npm run build` writes a static site to `dist/`. Host that folder anywhere that serves files.
+`npm run build` writes a static site to `dist/` with the GitHub Pages base `/stitchlab-site/`. Preview it at [http://127.0.0.1:4731/stitchlab-site/](http://127.0.0.1:4731/stitchlab-site/).
 
 ## Change the shop link
 
@@ -36,7 +36,7 @@ export const SHOP_URL = "https://your-store.myshopify.com";
 
 Refresh if you are running `npm run dev`. Rebuild and redeploy if the site is already published. External links open in a new tab.
 
-`SITE_URL` in the same file is optional. Set it to the live origin, with no trailing slash, when you want the Open Graph image to use an absolute URL.
+`SITE_URL` is the live Pages origin, with no trailing slash. The page uses it for the Open Graph image.
 
 Per-product Shopify links live in `PRODUCT_URLS` in that same file, keyed by the ids in `src/products.js` (`atlas-tee`, `monogram-tee`, `cargo-pant`, `track-pant`, `racing-jacket`, `sl-hoodie`, `sl-cap`). An empty value uses `SHOP_URL`. Names, prices, photos, and variants are edited in `src/products.js`.
 
@@ -45,6 +45,17 @@ Per-product Shopify links live in `PRODUCT_URLS` in that same file, keyed by the
 Garment photos are in `public/images/products/`. Each view has a desktop `.webp`, a smaller `-sm.webp` for phones, and a `.png` fallback. Replace all three if you swap a photo, and keep the filename the data file expects.
 
 Wordmarks are outlined SVGs in `public/images/logos/`. Every file spells StitchLab. The wide-caps files use `STITCHLAB`. The favicon stays the SL monogram.
+
+The flame plate is the four supplied files, used as-is:
+
+| File | Where it shows |
+| --- | --- |
+| `stitchlab-flame.svg` | Gold logo-wall panel |
+| `stitchlab-flame-on-black.svg` | Black logo-wall panel, marquee, and footer |
+| `stitchlab-flame-on-red.svg` | Red logo-wall panel |
+| `stitchlab-flame-1color.svg` | One-color master, kept with the other marks |
+
+`scripts/build-logos.mjs` does not draw this plate. Do not regenerate those four files.
 
 ## Swap the pictures
 
@@ -63,14 +74,14 @@ All artwork lives in `public/images/`. Replace a file, or change the `src` in `i
 
 The jacket is shared on purpose. When you have separate photos, point each `<img>` at its own file. Keep the `alt` text honest.
 
-## Deploy for free
+## Deploy
 
-The build is plain HTML, CSS, and JavaScript. `vite.config.js` uses relative asset paths, so the same `dist/` folder works at a domain root or a project subpath.
+GitHub Pages is the host. The public repo is `elpsjerome158-arch/stitchlab-site`, and the site URL is:
 
-**Netlify.** New site from the repo. Build command `npm run build`. Publish directory `dist`.
+https://elpsjerome158-arch.github.io/stitchlab-site/
 
-**Vercel.** Import the repo. Framework preset Vite. Output is `dist`.
+`.github/workflows/pages.yml` builds `dist/` and deploys it on every push to `main`, and when someone runs the workflow by hand. `vite.config.js` sets the production base to `/stitchlab-site/` so scripts, styles, and pictures load on that URL. `public/.nojekyll` is copied into the build so Pages does not run the files through Jekyll.
 
-**GitHub Pages.** Build locally or in an action, and publish the contents of `dist`. `public/.nojekyll` is copied into the build so Pages will not run the files through Jekyll. For a project site (`username.github.io/repo`), relative paths are already set. In the repo settings, set Pages to deploy from a GitHub Action, or push `dist` to the `gh-pages` branch.
+`SITE_URL` in `site.config.js` is that same origin, with no trailing slash, and is used for the Open Graph image.
 
-After the domain is real, set `SITE_URL` in `site.config.js` and rebuild so link previews use that origin.
+To publish a change, commit it on `main` and push to `elpsjerome158-arch/stitchlab-site`. The Actions run deploys the new build. No separate host step.

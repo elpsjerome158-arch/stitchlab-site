@@ -29,9 +29,7 @@ export const PRODUCT_URLS = {
 };
 
 /**
- * Optional production origin, with no trailing slash.
- * Example: "https://stitchlab.com"
- * When set, the page uses it for the Open Graph image URL.
- * Leave empty until you have a domain.
+ * Live GitHub Pages origin, with no trailing slash.
+ * The page uses it for the Open Graph image URL.
  */
-export const SITE_URL = "";
+export const SITE_URL = "https://elpsjerome158-arch.github.io/stitchlab-site";

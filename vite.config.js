@@ -1,9 +1,11 @@
 import { defineConfig } from "vite";
 
-// Relative asset paths so the built site can sit at a domain root
-// or a GitHub Pages subpath without rewriting URLs.
-export default defineConfig({
-  base: "./",
+// GitHub Pages project site: https://elpsjerome158-arch.github.io/stitchlab-site/
+// Dev stays at / so `npm run dev` is http://127.0.0.1:4731/.
+const pagesBase = "/stitchlab-site/";
+
+export default defineConfig(({ command }) => ({
+  base: command === "serve" ? "/" : pagesBase,
   server: {
     host: "127.0.0.1",
     port: 4731,
@@ -14,4 +16,4 @@ export default defineConfig({
     port: 4731,
     strictPort: true,
   },
-});
+}));
