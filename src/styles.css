@@ -1548,6 +1548,10 @@ button {
   max-width: none;
 }
 
+.marquee-logo-flame img {
+  height: 46px;
+}
+
 .collections {
   background:
     radial-gradient(ellipse at 50% 30%, rgba(237, 230, 214, 0.05), transparent 55%),
