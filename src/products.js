@@ -31,8 +31,8 @@ export const products = [
         },
         hotspots: {
           back: [
-            { x: 49, y: 54, label: "Atlas engraving print" },
-            { x: 50, y: 11, label: "Crew neck collar" },
+            { x: 50, y: 84, label: "Atlas engraving print" },
+            { x: 36, y: 22.5, label: "Crew neck collar", tip: "above" },
           ],
         },
       },
@@ -73,7 +73,7 @@ export const products = [
           back: { file: "shirt-cream-tee-back", w: 951, h: 1200 },
         },
         hotspots: {
-          back: [{ x: 50, y: 26, label: "Small red CONWAY, AR print" }],
+          back: [{ x: 31, y: 26, label: "Small red CONWAY, AR print", tip: "below" }],
         },
       },
     ],
@@ -163,9 +163,9 @@ export const products = [
         },
         hotspots: {
           back: [
-            { x: 50, y: 29, label: "Arched STITCHLAB lettering" },
-            { x: 50, y: 56, label: "Atlas engraving print" },
-            { x: 30, y: 88, label: "Striped ribbed hem" },
+            { x: 32, y: 24, label: "Arched STITCHLAB lettering", tip: "above" },
+            { x: 50, y: 80.5, label: "Atlas engraving print" },
+            { x: 15, y: 86, label: "Striped ribbed hem", tip: "below" },
           ],
         },
       },
@@ -198,7 +198,7 @@ export const products = [
         },
         hotspots: {
           back: [
-            { x: 50, y: 49, label: "Large SL mark" },
+            { x: 50, y: 70, label: "Large SL mark" },
             { x: 50, y: 23, label: "Hood" },
           ],
         },

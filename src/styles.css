@@ -2851,7 +2851,7 @@ footer[id],
   text-align: left;
 }
 
-.dv-dot.is-left .dv-tip {
+.dv-dot.tip-left .dv-tip {
   left: auto;
   right: 36px;
   text-align: right;
@@ -2881,4 +2881,22 @@ footer[id],
   .dv-dot::after {
     animation: none;
   }
+}
+
+/* Hotspot label placed above or below its dot, so it stays on screen near the edge. */
+.dv-dot.tip-above .dv-tip,
+.dv-dot.tip-below .dv-tip {
+  left: 50%;
+  right: auto;
+  transform: translateX(calc(-50% + var(--tip-shift, 0px)));
+  text-align: center;
+}
+
+.dv-dot.tip-above .dv-tip {
+  top: auto;
+  bottom: calc(100% + 10px);
+}
+
+.dv-dot.tip-below .dv-tip {
+  top: calc(100% + 10px);
 }

@@ -78,6 +78,24 @@ export function createViewer(dialog, { reduceMotion = false } = {}) {
     return side.xl ? `images/products/${side.file}-xl.webp` : `images/products/${side.file}.webp`;
   }
 
+  function tipClass(h) {
+    const side = h.tip || (h.x > 58 ? "left" : "right");
+    return side === "right" ? "" : ` tip-${side}`;
+  }
+
+  // Above/below labels are centred on their dot; nudge them sideways if they would run off the screen.
+  function keepTipOnScreen(tip, stageEl) {
+    if (!tip) return;
+    tip.style.removeProperty("--tip-shift");
+    const r = tip.getBoundingClientRect();
+    const bounds = stageEl.getBoundingClientRect();
+    const pad = 8;
+    let shift = 0;
+    if (r.left < bounds.left + pad) shift = bounds.left + pad - r.left;
+    else if (r.right > bounds.right - pad) shift = bounds.right - pad - r.right;
+    if (shift) tip.style.setProperty("--tip-shift", `${shift}px`);
+  }
+
   function renderSide() {
     const side = sides[sideIndex];
     s = 1;
@@ -85,7 +103,7 @@ export function createViewer(dialog, { reduceMotion = false } = {}) {
     const dots = (side.hotspots || [])
       .map(
         (h, i) =>
-          `<button type="button" class="dv-dot${h.x > 58 ? " is-left" : ""}" style="left:${h.x}%;top:${h.y}%" aria-expanded="false" aria-label="${h.label}"><span class="dv-dot-n" aria-hidden="true">${i + 1}</span><span class="dv-tip">${h.label}</span></button>`
+          `<button type="button" class="dv-dot${tipClass(h)}" style="left:${h.x}%;top:${h.y}%" aria-expanded="false" aria-label="${h.label}"><span class="dv-dot-n" aria-hidden="true">${i + 1}</span><span class="dv-tip">${h.label}</span></button>`
       )
       .join("");
     pan.innerHTML = `<img class="dv-img" src="${srcFor(side)}" alt="${side.alt}" draggable="false" decoding="async">${dots}`;
@@ -252,6 +270,7 @@ export function createViewer(dialog, { reduceMotion = false } = {}) {
       if (on) {
         dot.classList.add("is-on");
         dot.setAttribute("aria-expanded", "true");
+        keepTipOnScreen(dot.querySelector(".dv-tip"), stage);
       }
     }
   });
