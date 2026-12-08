@@ -100,8 +100,8 @@ export const products = [
         name: "Black",
         swatch: "#161616",
         images: {
-          front: { file: "pants-black-cargo-front", w: 610, h: 1200 },
-          back: { file: "pants-black-cargo-back", w: 612, h: 1200 },
+          front: { file: "pants-black-cargo-front", w: 615, h: 1200 },
+          back: { file: "pants-black-cargo-back", w: 614, h: 1200 },
         },
       },
     ],
@@ -128,8 +128,43 @@ export const products = [
         name: "Racing red",
         swatch: "#C8102E",
         images: {
-          front: { file: "pants-red-racing-front", w: 558, h: 1200 },
-          back: { file: "pants-red-racing-back", w: 555, h: 1200 },
+          front: { file: "pants-red-racing-front", w: 567, h: 1200 },
+          back: { file: "pants-red-racing-back", w: 562, h: 1200 },
+        },
+      },
+    ],
+  },
+  {
+    id: "pole-position-sweatpant",
+    name: "Pole Position Sweatpant",
+    collection: "pants",
+    price: 68,
+    url: "",
+    shape: "pant",
+    hang: "hanger",
+    description:
+      "The matching sweatpant. Washed cream French terry with racing-red side stripes, a Faith 1st plate on the hip and a God Speed patch on the back. Elastic waist and cuffs.",
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    views: [
+      { id: "front", label: "Front" },
+      { id: "back", label: "Back" },
+    ],
+    variants: [
+      {
+        id: "cream",
+        line: "god-speed",
+        name: "Cream and red",
+        swatch: "#EDE6D6",
+        images: {
+          front: { file: "pants-cream-sweat-front", w: 535, h: 1200 },
+          back: { file: "pants-cream-sweat-back", w: 529, h: 1200 },
+        },
+        hotspots: {
+          back: [
+            { x: 62, y: 22.5, label: "Elastic waistband", tip: "below" },
+            { x: 66, y: 27.5, label: "Welted pocket", tip: "left" },
+            { x: 10.5, y: 62, label: "Racing-red side stripe", tip: "right" },
+          ],
         },
       },
     ],
@@ -144,7 +179,7 @@ export const products = [
     shape: "jacket",
     hang: "hanger",
     description:
-      "The red racing jacket. Ribbed collar and cuffs, an SL patch, a statue plate, and a checkered sleeve mark. Short preorder. It ships when that run is finished, and the shop will say so before you pay.",
+      "The red racing jacket. Stand collar with a checkered flag trim, chenille STITCHLAB across the chest, a Faith 1st racing plate, and a number-1 God Speed plate on the back. Short preorder. It ships when that run is finished, and the shop will say so before you pay.",
     sizes: ["S", "M", "L", "XL", "XXL"],
     views: [
       { id: "front", label: "Front" },
@@ -157,15 +192,85 @@ export const products = [
         name: "Racing red",
         swatch: "#C8102E",
         images: {
-          front: { file: "jacket-red-racing-front", w: 956, h: 1200 },
-          back: { file: "jacket-red-racing-back", w: 953, h: 1200 },
-          open: { file: "jacket-red-racing-open", w: 956, h: 1200 },
+          front: { file: "jacket-red-racing-front", w: 952, h: 1200 },
+          back: { file: "jacket-red-racing-back", w: 946, h: 1200 },
+          open: { file: "jacket-red-racing-open", w: 952, h: 1200 },
         },
         hotspots: {
           back: [
-            { x: 32, y: 24, label: "Arched STITCHLAB lettering", tip: "above" },
-            { x: 50, y: 80.5, label: "Atlas engraving print" },
-            { x: 15, y: 86, label: "Striped ribbed hem", tip: "below" },
+            { x: 50, y: 24.2, label: "Chenille STITCHLAB lettering", tip: "above" },
+            { x: 38, y: 65.5, label: "Number-1 plate with God Speed" },
+            { x: 11, y: 87, label: "Striped ribbed cuff", tip: "right" },
+          ],
+        },
+      },
+    ],
+  },
+  {
+    id: "paddock-driver-jacket",
+    name: "Paddock Driver Jacket",
+    collection: "jackets",
+    price: 158,
+    url: "",
+    shape: "jacket",
+    hang: "hanger",
+    description:
+      "Black washed leather in a vintage driver cut. Stand collar, red and cream racing stripes across the chest and sleeves, a checkered flag patch, a Faith 1st racing plate, and a chenille 1 with a God Speed plate on the back.",
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    views: [
+      { id: "front", label: "Front" },
+      { id: "back", label: "Back" },
+    ],
+    variants: [
+      {
+        id: "black",
+        line: "god-speed",
+        name: "Black",
+        swatch: "#161616",
+        images: {
+          front: { file: "jacket-black-driver-front", w: 947, h: 1200 },
+          back: { file: "jacket-black-driver-back", w: 941, h: 1200 },
+        },
+        hotspots: {
+          back: [
+            { x: 50, y: 20.5, label: "Arched chenille STITCHLAB", tip: "above" },
+            { x: 31, y: 47, label: "Chenille 1 with God Speed plate" },
+            { x: 30, y: 79, label: "Striped ribbed hem", tip: "below" },
+          ],
+        },
+      },
+    ],
+  },
+  {
+    id: "pit-crew-work-jacket",
+    name: "Pit Crew Work Jacket",
+    collection: "jackets",
+    price: 138,
+    url: "",
+    shape: "jacket",
+    hang: "hanger",
+    description:
+      "A washed black canvas mechanic jacket with racing stripes down the sleeves, a checkered collar and cuffs, and a God Speed plate over chenille STITCHLAB on the back. Workwear built for a garage or a runway.",
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    views: [
+      { id: "front", label: "Front" },
+      { id: "back", label: "Back" },
+    ],
+    variants: [
+      {
+        id: "black",
+        line: "god-speed",
+        name: "Black",
+        swatch: "#161616",
+        images: {
+          front: { file: "jacket-black-mechanic-front", w: 954, h: 1200 },
+          back: { file: "jacket-black-mechanic-back", w: 949, h: 1200 },
+        },
+        hotspots: {
+          back: [
+            { x: 50, y: 22, label: "Checkered knit collar", tip: "below" },
+            { x: 27, y: 50, label: "Washed canvas, garment dyed" },
+            { x: 11.5, y: 86, label: "Checkered cuff", tip: "right" },
           ],
         },
       },
@@ -193,13 +298,48 @@ export const products = [
         name: "Black",
         swatch: "#161616",
         images: {
-          front: { file: "jacket-black-hoodie-front", w: 936, h: 1200 },
+          front: { file: "jacket-black-hoodie-front", w: 941, h: 1200 },
           back: { file: "jacket-black-hoodie-back", w: 933, h: 1200 },
         },
         hotspots: {
           back: [
-            { x: 50, y: 70, label: "Large SL mark" },
+            { x: 66, y: 40, label: "Large chenille SL", tip: "left" },
             { x: 50, y: 23, label: "Hood" },
+          ],
+        },
+      },
+    ],
+  },
+  {
+    id: "pole-position-crewneck",
+    name: "Pole Position Crewneck",
+    collection: "jackets",
+    price: 68,
+    url: "",
+    shape: "hoodie",
+    hang: "hanger",
+    description:
+      "Washed cream French terry with racing-red sleeves. A Faith 1st plate and chenille STITCHLAB on the chest, and a red number-1 chenille plate over an SL on the back. Matches the Pole Position Sweatpant.",
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    views: [
+      { id: "front", label: "Front" },
+      { id: "back", label: "Back" },
+    ],
+    variants: [
+      {
+        id: "cream",
+        line: "god-speed",
+        name: "Cream and red",
+        swatch: "#EDE6D6",
+        images: {
+          front: { file: "top-cream-crewneck-front", w: 937, h: 1200 },
+          back: { file: "top-cream-crewneck-back", w: 933, h: 1200 },
+        },
+        hotspots: {
+          back: [
+            { x: 25, y: 31, label: "Washed French terry", tip: "right" },
+            { x: 66, y: 70, label: "Red chenille SL", tip: "left" },
+            { x: 40, y: 86, label: "Ribbed hem", tip: "below" },
           ],
         },
       },
@@ -261,13 +401,19 @@ export const XL_FILES = new Set([
   "cap-black-side",
   "cap-red-front",
   "cap-red-side",
+  "jacket-black-driver-back",
+  "jacket-black-driver-front",
   "jacket-black-hoodie-back",
   "jacket-black-hoodie-front",
+  "jacket-black-mechanic-back",
+  "jacket-black-mechanic-front",
   "jacket-red-racing-back",
   "jacket-red-racing-front",
   "jacket-red-racing-open",
   "pants-black-cargo-back",
   "pants-black-cargo-front",
+  "pants-cream-sweat-back",
+  "pants-cream-sweat-front",
   "pants-red-racing-back",
   "pants-red-racing-front",
   "shirt-black-tee-back",
@@ -275,4 +421,6 @@ export const XL_FILES = new Set([
   "shirt-cream-tee-back",
   "shirt-cream-tee-front",
   "shirt-red-tee-front",
+  "top-cream-crewneck-back",
+  "top-cream-crewneck-front",
 ]);

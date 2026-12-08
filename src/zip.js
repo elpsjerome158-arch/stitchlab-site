@@ -1,8 +1,8 @@
 // Drag-to-unzip for the Racing Work Jacket. The pull rides the centre seam; dragging it down
 // reveals the "open" photo from the zipper outward in a V. Past ~60% it snaps open, else shut.
-const ZX = 44.2; // zipper line, % of the photo width
-const Y0 = 26; // pull at the collar, % of the photo height
-const Y1 = 80; // pull at the hem
+const ZX = 49.6; // zipper line, % of the photo width
+const Y0 = 29.5; // pull at the collar, % of the photo height
+const Y1 = 88; // pull at the hem
 const SNAP = 0.6;
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
