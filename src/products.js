@@ -1,5 +1,5 @@
 /**
- * StitchLab drop 01.
+ * StitchLab collection 01: God Speed.
  * Prices are placeholders. Set `url` on a product, or PRODUCT_URLS in
  * site.config.js, when that Shopify product exists. An empty url uses SHOP_URL.
  */
@@ -22,6 +22,7 @@ export const products = [
     variants: [
       {
         id: "black",
+        line: "god-speed",
         name: "Black",
         swatch: "#161616",
         images: {
@@ -31,6 +32,7 @@ export const products = [
       },
       {
         id: "red",
+        line: "by-the-blood",
         name: "Racing red",
         swatch: "#C8102E",
         images: {
@@ -48,7 +50,7 @@ export const products = [
     shape: "tee",
     hang: "hanger",
     description:
-      "Cream tee with a small red SL on the chest and the mark again on the back. The quiet piece in the first drop.",
+      "Cream tee with a small red SL on the chest and the mark again on the back. The quiet piece in God Speed, our first collection.",
     sizes: ["S", "M", "L", "XL", "XXL"],
     views: [
       { id: "front", label: "Front" },
@@ -57,6 +59,7 @@ export const products = [
     variants: [
       {
         id: "cream",
+        line: "god-speed",
         name: "Cream",
         swatch: "#EDE6D6",
         images: {
@@ -84,6 +87,7 @@ export const products = [
     variants: [
       {
         id: "black",
+        line: "god-speed",
         name: "Black",
         swatch: "#161616",
         images: {
@@ -111,6 +115,7 @@ export const products = [
     variants: [
       {
         id: "red",
+        line: "by-the-blood",
         name: "Racing red",
         swatch: "#C8102E",
         images: {
@@ -139,6 +144,7 @@ export const products = [
     variants: [
       {
         id: "red",
+        line: "by-the-blood",
         name: "Racing red",
         swatch: "#C8102E",
         images: {
@@ -166,6 +172,7 @@ export const products = [
     variants: [
       {
         id: "black",
+        line: "god-speed",
         name: "Black",
         swatch: "#161616",
         images: {
@@ -193,6 +200,7 @@ export const products = [
     variants: [
       {
         id: "black",
+        line: "god-speed",
         name: "Black",
         swatch: "#161616",
         images: {
@@ -202,6 +210,7 @@ export const products = [
       },
       {
         id: "red",
+        line: "by-the-blood",
         name: "Racing red",
         label: "StitchLab Cap",
         swatch: "#C8102E",

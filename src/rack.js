@@ -50,7 +50,11 @@ export function initRack({ shopUrl, productUrls }) {
   const stage = root.querySelector("[data-stage]");
 
   let filter = "all";
+  let line = "all";
   let mode = "rack";
+  const BTB_TAG = "By The Blood · Very limited";
+  const lineSwitch = root.querySelector("[data-line-switch]");
+  const btbNote = root.querySelector("[data-btb-note]");
   let index = 0;
   let variantIndex = 0;
   let view = "front";
@@ -58,12 +62,50 @@ export function initRack({ shopUrl, productUrls }) {
   let lastTrigger = null;
   let touchX = 0;
 
+  // Entries are one per product; the By The Blood view lists one entry per red variant.
   function list() {
-    return products.filter((product) => filter === "all" || product.collection === filter);
+    const entries = [];
+    products.forEach((product) => {
+      if (filter !== "all" && product.collection !== filter) return;
+      if (line === "by-the-blood") {
+        product.variants.forEach((variant, i) => {
+          if (variant.line === "by-the-blood") entries.push({ product, variant: i });
+        });
+      } else {
+        entries.push({ product, variant: 0 });
+      }
+    });
+    return entries;
+  }
+
+  function currentEntry() {
+    const items = list();
+    return items[index] || items[0];
   }
 
   function current() {
-    return list()[index] || list()[0];
+    const entry = currentEntry();
+    return entry ? entry.product : undefined;
+  }
+
+  function isBtb(variant) {
+    return Boolean(variant && variant.line === "by-the-blood");
+  }
+
+  function btbBadge(variant, extra = "") {
+    if (!isBtb(variant)) return "";
+    return `<span class="btb-badge${extra}">${BTB_TAG}</span>`;
+  }
+
+  function renderLineSwitch() {
+    if (lineSwitch) {
+      lineSwitch.querySelectorAll("[data-line]").forEach((btn) => {
+        const on = btn.dataset.line === line;
+        btn.setAttribute("aria-pressed", String(on));
+        btn.classList.toggle("is-on", on);
+      });
+    }
+    if (btbNote) btbNote.hidden = line !== "by-the-blood";
   }
 
   function variantOf(product) {
@@ -91,12 +133,16 @@ export function initRack({ shopUrl, productUrls }) {
   function renderRack() {
     const items = list();
     row.innerHTML = items
-      .map((product) => {
-        const image = product.variants[0].images.front;
-        const label = `${product.name}, ${priceLabel(product)}`;
-        return `<button type="button" class="rack-item" data-open="${product.id}" data-shape="${product.shape}" data-hang="${product.hang}" aria-label="${escapeHtml(label)}">
+      .map((entry) => {
+        const product = entry.product;
+        const variant = product.variants[entry.variant];
+        const image = variant.images.front;
+        const name = variant.label || product.name;
+        const label = `${name}, ${priceLabel(product)}${isBtb(variant) ? `, ${BTB_TAG}` : ""}`;
+        return `<button type="button" class="rack-item${isBtb(variant) ? " is-btb" : ""}" data-open="${product.id}" data-variant-index="${entry.variant}" data-shape="${product.shape}" data-hang="${product.hang}" aria-label="${escapeHtml(label)}">
           <span class="rack-photo">${picture(image, "", { sizes: "(max-width: 700px) 46vw, 240px" })}</span>
-          <span class="rack-label"><span>${escapeHtml(product.name)}</span><span>${escapeHtml(priceLabel(product))}</span></span>
+          ${btbBadge(variant, " btb-badge-card")}
+          <span class="rack-label"><span>${escapeHtml(name)}</span><span>${escapeHtml(priceLabel(product))}</span></span>
         </button>`;
       })
       .join("");
@@ -124,6 +170,11 @@ export function initRack({ shopUrl, productUrls }) {
     photo.dataset.shape = product.shape;
     focus.querySelector("[data-name]").textContent = displayName(product);
     focus.querySelector("[data-price]").textContent = priceLabel(product);
+    const focusTag = focus.querySelector("[data-btb-tag]");
+    if (focusTag) {
+      focusTag.hidden = !isBtb(variant);
+      focusTag.textContent = BTB_TAG;
+    }
 
     const toggle = focus.querySelector("[data-views]");
     toggle.innerHTML = product.views
@@ -156,7 +207,13 @@ export function initRack({ shopUrl, productUrls }) {
       eager: true,
       sizes: "(max-width: 800px) 92vw, 560px",
     });
-    panel.querySelector("[data-kicker]").textContent = product.preorder ? "Preorder" : "Drop 01";
+    const kicker = panel.querySelector("[data-kicker]");
+    kicker.textContent = isBtb(variant)
+      ? "By The Blood · Very limited"
+      : product.preorder
+        ? "God Speed — Collection 01 · Preorder"
+        : "God Speed — Collection 01";
+    kicker.classList.toggle("kicker-btb", isBtb(variant));
     panel.querySelector("[data-name]").textContent = displayName(product);
     panel.querySelector("[data-price]").textContent = priceLabel(product);
     panel.querySelector("[data-desc]").textContent = product.description;
@@ -211,15 +268,17 @@ export function initRack({ shopUrl, productUrls }) {
   function scrollRackIntoView() {
     const header = document.querySelector(".site-header");
     const headerH = header ? header.getBoundingClientRect().height : 68;
-    const top = tablist.getBoundingClientRect().top + window.scrollY - headerH - 12;
+    const anchor = root.querySelector("[data-collection-title]") || tablist;
+    const top = anchor.getBoundingClientRect().top + window.scrollY - headerH - 12;
     window.scrollTo({ top: Math.max(0, top), behavior: "instant" });
   }
 
-  function showFocus(id) {
+  function showFocus(id, preferredVariant = null) {
     const items = list();
-    const found = items.findIndex((product) => product.id === id);
+    let found = preferredVariant == null ? -1 : items.findIndex((entry) => entry.product.id === id && entry.variant === preferredVariant);
+    if (found < 0) found = items.findIndex((entry) => entry.product.id === id);
     index = found >= 0 ? found : 0;
-    variantIndex = 0;
+    variantIndex = items[index] ? items[index].variant : 0;
     view = "front";
     size = "";
     mode = "focus";
@@ -239,7 +298,7 @@ export function initRack({ shopUrl, productUrls }) {
     const frame = focus.querySelector("[data-photo]");
     const apply = () => {
       index = (index + direction + items.length) % items.length;
-      variantIndex = 0;
+      variantIndex = items[index].variant;
       view = "front";
       size = "";
       renderFocus();
@@ -291,11 +350,28 @@ export function initRack({ shopUrl, productUrls }) {
     setFilter(buttons[next].dataset.tab);
   });
 
+  function setLine(next) {
+    line = next;
+    mode = "rack";
+    focus.hidden = true;
+    row.hidden = false;
+    root.querySelector(".rack-scroll").hidden = false;
+    stage.classList.remove("is-focused");
+    renderLineSwitch();
+    renderRack();
+  }
+
+  lineSwitch?.addEventListener("click", (event) => {
+    const btn = event.target.closest("[data-line]");
+    if (!btn || btn.dataset.line === line) return;
+    setLine(btn.dataset.line);
+  });
+
   row.addEventListener("click", (event) => {
     const item = event.target.closest("[data-open]");
     if (!item) return;
     lastTrigger = item;
-    showFocus(item.dataset.open);
+    showFocus(item.dataset.open, Number(item.dataset.variantIndex || 0));
   });
 
   focus.addEventListener("click", (event) => {
@@ -414,7 +490,9 @@ export function initRack({ shopUrl, productUrls }) {
     if (!findProduct(id)) return;
     const product = findProduct(id);
     filter = "all";
+    line = "all";
     renderTabs();
+    renderLineSwitch();
     renderRack();
     document.getElementById("collections")?.scrollIntoView();
     showFocus(product.id);
@@ -424,7 +502,9 @@ export function initRack({ shopUrl, productUrls }) {
     link.addEventListener("click", (event) => {
       event.preventDefault();
       filter = "all";
+      line = "all";
       renderTabs();
+      renderLineSwitch();
       renderRack();
       showFocus(link.dataset.openProduct);
       document.getElementById("collections")?.scrollIntoView();
@@ -433,6 +513,7 @@ export function initRack({ shopUrl, productUrls }) {
 
   window.addEventListener("hashchange", openFromHash);
   renderTabs();
+  renderLineSwitch();
   renderRack();
   openFromHash();
 }
