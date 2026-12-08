@@ -1,4 +1,6 @@
-import { findProduct, priceLabel, products } from "./products.js";
+import { findProduct, priceLabel, products, XL_FILES } from "./products.js";
+import { mountZip } from "./zip.js";
+import { createViewer } from "./detail.js";
 
 const tabs = [
   { id: "all", label: "All" },
@@ -61,6 +63,10 @@ export function initRack({ shopUrl, productUrls }) {
   let size = "";
   let lastTrigger = null;
   let touchX = 0;
+  let touchInPhoto = false;
+  let zipState = null;
+  let zipOpen = false;
+  const viewer = createViewer(document.querySelector("[data-detail-viewer]"), { reduceMotion });
 
   // Entries are one per product; the By The Blood view lists one entry per red variant.
   function list() {
@@ -161,12 +167,38 @@ export function initRack({ shopUrl, productUrls }) {
     if (!product) return;
     const variant = variantOf(product);
     if (!variant.images[view]) view = "front";
-    const image = imageOf(product);
     const photo = focus.querySelector("[data-photo]");
-    photo.innerHTML = picture(image, `${displayName(product)}, ${view} view`, {
-      eager: true,
-      sizes: "(max-width: 700px) 80vw, 460px",
+    const sizes = "(max-width: 700px) 80vw, 460px";
+    const faceIds = product.views.map((item) => item.id).filter((id) => variant.images[id]);
+    const flipped = faceIds.length > 1 && view === faceIds[1];
+    const faces = faceIds.slice(0, 2).map((id, i) => {
+      const alt = `${displayName(product)}, ${id} view`;
+      let inner = picture(variant.images[id], alt, { eager: i === 0, sizes });
+      if (id === "front" && variant.images.open) {
+        inner = `<div class="zip-wrap" data-zip-wrap>
+          ${inner.replace("<picture>", "<picture data-zip-closed>")}
+          <div class="zip-open" data-zip-open aria-hidden="true">${picture(variant.images.open, "", { eager: true, sizes })}</div>
+          <div class="zip-ui" data-zip-ui>
+            <div class="zip-pull is-hint" data-zip-pull role="slider" tabindex="0" aria-label="Zipper pull. Drag down to unzip" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+            <button type="button" class="zip-chip is-hint" data-zip-chip>Unzip</button>
+          </div>
+        </div>`;
+      }
+      const hidden = flipped ? i === 0 : i === 1;
+      return `<div class="face${i === 1 ? " face-b" : ""}" data-face="${id}" ${hidden ? 'aria-hidden="true" inert' : ""}>${inner}</div>`;
     });
+    photo.innerHTML = `<div class="flip"><div class="flip-inner${flipped ? " is-back" : ""}">${faces.join("")}</div></div>`;
+    zipState = null;
+    zipOpen = false;
+    const zipWrap = photo.querySelector("[data-zip-wrap]");
+    if (zipWrap) {
+      zipState = mountZip(zipWrap, {
+        reduceMotion,
+        onChange: (value) => {
+          zipOpen = value;
+        },
+      });
+    }
     photo.dataset.shape = product.shape;
     focus.querySelector("[data-name]").textContent = displayName(product);
     focus.querySelector("[data-price]").textContent = priceLabel(product);
@@ -195,6 +227,55 @@ export function initRack({ shopUrl, productUrls }) {
         </button>`;
       })
       .join("");
+  }
+
+  function viewIds(product, variant) {
+    return product.views.map((item) => item.id).filter((id) => variant.images[id]);
+  }
+
+  // Flip to the other face without rebuilding the photo, and keep the FRONT/BACK pill in step.
+  function setView(next) {
+    const product = current();
+    if (!product) return;
+    const variant = variantOf(product);
+    if (!variant.images[next] || next === view) return;
+    view = next;
+    const ids = viewIds(product, variant);
+    const flipped = ids.length > 1 && view === ids[1];
+    const inner = focus.querySelector(".flip-inner");
+    if (inner) inner.classList.toggle("is-back", flipped);
+    focus.querySelectorAll("[data-face]").forEach((face) => {
+      const hide = face.dataset.face !== view;
+      face.toggleAttribute("inert", hide);
+      face.setAttribute("aria-hidden", String(hide));
+    });
+    focus.querySelectorAll("[data-views] [data-view]").forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.view === view));
+    });
+  }
+
+  function openDetail() {
+    const product = current();
+    if (!product) return;
+    const variant = variantOf(product);
+    const ids = viewIds(product, variant);
+    const sides = ids.map((id) => {
+      const label = (product.views.find((item) => item.id === id) || {}).label || id;
+      const image = id === "front" && zipOpen && variant.images.open ? variant.images.open : variant.images[id];
+      return {
+        id,
+        label,
+        file: image.file,
+        w: image.w,
+        h: image.h,
+        xl: XL_FILES.has(image.file),
+        title: `${displayName(product)} · ${label}${id === "front" && zipOpen ? " · unzipped" : ""}`,
+        alt: `${displayName(product)}, ${label.toLowerCase()} view, full size`,
+        hotspots: (variant.hotspots && variant.hotspots[id]) || [],
+      };
+    });
+    const start = Math.max(0, ids.includes("back") ? ids.indexOf("back") : ids.indexOf(view));
+    viewer.show({ sides, start });
   }
 
   function renderPanel() {
@@ -389,9 +470,7 @@ export function initRack({ shopUrl, productUrls }) {
     }
     const viewButton = event.target.closest("[data-view]");
     if (viewButton && !viewButton.disabled) {
-      view = viewButton.dataset.view;
-      renderFocus();
-      focus.querySelector(`[data-views] [data-view="${view}"]`)?.focus();
+      setView(viewButton.dataset.view);
       return;
     }
     const tag = event.target.closest("[data-variant]");
@@ -403,20 +482,49 @@ export function initRack({ shopUrl, productUrls }) {
       focus.querySelector(`[data-variant="${variantIndex}"]`)?.focus();
       return;
     }
+    if (event.target.closest("[data-detail]")) {
+      openDetail();
+      return;
+    }
     if (event.target.closest("[data-zoom]")) openPanel();
   });
+
+  // Swipe on the photo flips front/back. Swipes elsewhere still step to the next item.
+  const photoEl = focus.querySelector("[data-photo]");
+  let swipe = null;
+  photoEl.addEventListener("pointerdown", (event) => {
+    if (event.target.closest("[data-zip-ui]") || (event.pointerType === "mouse" && event.button !== 0)) return;
+    swipe = { id: event.pointerId, x: event.clientX, y: event.clientY };
+  });
+  photoEl.addEventListener("pointerup", (event) => {
+    if (!swipe || swipe.id !== event.pointerId) return;
+    const dx = event.clientX - swipe.x;
+    const dy = event.clientY - swipe.y;
+    swipe = null;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
+    const product = current();
+    if (!product) return;
+    const ids = viewIds(product, variantOf(product));
+    if (ids.length < 2) return;
+    setView(view === ids[0] ? ids[1] : ids[0]);
+  });
+  photoEl.addEventListener("pointercancel", () => {
+    swipe = null;
+  });
+  photoEl.addEventListener("dragstart", (event) => event.preventDefault());
 
   focus.addEventListener(
     "touchstart",
     (event) => {
       touchX = event.changedTouches[0].clientX;
+      touchInPhoto = Boolean(event.target.closest && event.target.closest("[data-photo]"));
     },
     { passive: true }
   );
   focus.addEventListener(
     "touchend",
     (event) => {
-      if (mode !== "focus") return;
+      if (mode !== "focus" || touchInPhoto) return;
       const dx = event.changedTouches[0].clientX - touchX;
       if (Math.abs(dx) < 48) return;
       step(dx < 0 ? 1 : -1);
@@ -456,7 +564,7 @@ export function initRack({ shopUrl, productUrls }) {
   });
 
   document.addEventListener("keydown", (event) => {
-    if (panel.open) return;
+    if (panel.open || viewer.isOpen) return;
     if (mode !== "focus") return;
     if (event.key === "Escape") {
       event.preventDefault();

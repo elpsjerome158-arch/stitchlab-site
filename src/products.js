@@ -29,6 +29,12 @@ export const products = [
           front: { file: "shirt-black-tee-front", w: 949, h: 1200 },
           back: { file: "shirt-black-tee-back", w: 941, h: 1200 },
         },
+        hotspots: {
+          back: [
+            { x: 49, y: 54, label: "Atlas engraving print" },
+            { x: 50, y: 11, label: "Crew neck collar" },
+          ],
+        },
       },
       {
         id: "red",
@@ -65,6 +71,9 @@ export const products = [
         images: {
           front: { file: "shirt-cream-tee-front", w: 948, h: 1200 },
           back: { file: "shirt-cream-tee-back", w: 951, h: 1200 },
+        },
+        hotspots: {
+          back: [{ x: 50, y: 26, label: "Small red CONWAY, AR print" }],
         },
       },
     ],
@@ -150,6 +159,14 @@ export const products = [
         images: {
           front: { file: "jacket-red-racing-front", w: 956, h: 1200 },
           back: { file: "jacket-red-racing-back", w: 953, h: 1200 },
+          open: { file: "jacket-red-racing-open", w: 956, h: 1200 },
+        },
+        hotspots: {
+          back: [
+            { x: 50, y: 29, label: "Arched STITCHLAB lettering" },
+            { x: 50, y: 56, label: "Atlas engraving print" },
+            { x: 30, y: 88, label: "Striped ribbed hem" },
+          ],
         },
       },
     ],
@@ -178,6 +195,12 @@ export const products = [
         images: {
           front: { file: "jacket-black-hoodie-front", w: 936, h: 1200 },
           back: { file: "jacket-black-hoodie-back", w: 933, h: 1200 },
+        },
+        hotspots: {
+          back: [
+            { x: 50, y: 49, label: "Large SL mark" },
+            { x: 50, y: 23, label: "Hood" },
+          ],
         },
       },
     ],
@@ -231,3 +254,25 @@ export function priceLabel(product) {
 export function findProduct(id) {
   return products.find((product) => product.id === id) || null;
 }
+
+// Images that have a 2x "-xl.webp" for the full-screen detail viewer.
+export const XL_FILES = new Set([
+  "cap-black-front",
+  "cap-black-side",
+  "cap-red-front",
+  "cap-red-side",
+  "jacket-black-hoodie-back",
+  "jacket-black-hoodie-front",
+  "jacket-red-racing-back",
+  "jacket-red-racing-front",
+  "jacket-red-racing-open",
+  "pants-black-cargo-back",
+  "pants-black-cargo-front",
+  "pants-red-racing-back",
+  "pants-red-racing-front",
+  "shirt-black-tee-back",
+  "shirt-black-tee-front",
+  "shirt-cream-tee-back",
+  "shirt-cream-tee-front",
+  "shirt-red-tee-front",
+]);

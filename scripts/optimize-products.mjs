@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
 
-const srcDir = "/tmp/stitch-assets/products";
+const srcDir = process.env.SRC_DIR || "/tmp/stitch-assets/products";
 const outDir = path.resolve("public/images/products");
 fs.mkdirSync(outDir, { recursive: true });
 
