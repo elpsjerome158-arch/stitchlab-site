@@ -1907,6 +1907,7 @@ button {
   max-width: none;
   max-height: none;
   margin: 0;
+  overflow-y: auto;
   padding: calc(var(--header) + 12px) var(--pad) 28px;
   border: 0;
   background: #000;
@@ -2197,5 +2198,111 @@ button {
 @media (hover: none) {
   .rack-label {
     opacity: 1;
+  }
+}
+
+/* Phone fixes: no overlaps in the collection focus view, header clearance ---- */
+
+@media (max-width: 800px) {
+  /* Stack the focus view: photo on top (arrows beside it), then name, price,
+     FRONT/BACK toggle, colour tags and View item, all in normal flow. */
+  .focus-view {
+    grid-template-columns: 48px minmax(0, 1fr) 48px;
+    grid-template-rows: auto;
+    align-items: start;
+    row-gap: 8px;
+    padding: 52px 0 calc(90px + env(safe-area-inset-bottom));
+  }
+
+  .focus-center {
+    display: contents;
+  }
+
+  .focus-prev {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+    justify-self: center;
+  }
+
+  .focus-next {
+    grid-column: 3;
+    grid-row: 1;
+    align-self: center;
+    justify-self: center;
+  }
+
+  .focus-photo {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    min-height: 0;
+    align-self: center;
+  }
+
+  .focus-name {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: center;
+    text-align: center;
+  }
+
+  .focus-price {
+    grid-column: 2;
+    grid-row: 3;
+    justify-self: center;
+  }
+
+  .focus-view .view-pill {
+    grid-column: 2;
+    grid-row: 4;
+    justify-self: center;
+  }
+
+  .hang-tags {
+    grid-column: 2;
+    grid-row: 5;
+    justify-self: center;
+  }
+
+  .focus-view .btn {
+    grid-column: 2;
+    grid-row: 6;
+    justify-self: center;
+  }
+
+  /* Keep every garment, pants included, inside the photo box. */
+  .focus-photo picture,
+  .focus-photo img,
+  .focus-photo[data-shape="pant"] img,
+  .focus-photo[data-shape="cap"] img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: min(46svh, 420px);
+    object-fit: contain;
+  }
+
+  .focus-photo[data-shape="cap"] img {
+    max-height: min(30svh, 220px);
+  }
+
+  /* Product panel: room under the last buttons for Safari's bottom toolbar. */
+  .product-panel {
+    padding-bottom: calc(90px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Anchor jumps land below the fixed header. */
+section[id],
+footer[id],
+.rack-app {
+  scroll-margin-top: calc(var(--header) + env(safe-area-inset-top) + 12px);
+}
+
+/* Desktop/tablet: the pant photos were taller than their photo box and ran into the name. */
+@media (min-width: 801px) {
+  .focus-photo[data-shape="pant"] img {
+    height: min(46vh, 420px);
   }
 }

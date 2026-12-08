@@ -207,6 +207,14 @@ export function initRack({ shopUrl, productUrls }) {
     if (lastTrigger && root.contains(lastTrigger)) lastTrigger.focus();
   }
 
+  // Put the collection tabs (and the top of the focus view) just below the fixed header.
+  function scrollRackIntoView() {
+    const header = document.querySelector(".site-header");
+    const headerH = header ? header.getBoundingClientRect().height : 68;
+    const top = tablist.getBoundingClientRect().top + window.scrollY - headerH - 12;
+    window.scrollTo({ top: Math.max(0, top), behavior: "instant" });
+  }
+
   function showFocus(id) {
     const items = list();
     const found = items.findIndex((product) => product.id === id);
@@ -220,8 +228,8 @@ export function initRack({ shopUrl, productUrls }) {
     root.querySelector(".rack-scroll").hidden = true;
     stage.classList.add("is-focused");
     renderFocus();
-    focus.scrollIntoView({ behavior: "instant", block: "center" });
-    focus.querySelector("[data-close]").focus();
+    scrollRackIntoView();
+    focus.querySelector("[data-close]").focus({ preventScroll: true });
   }
 
   function step(direction) {
