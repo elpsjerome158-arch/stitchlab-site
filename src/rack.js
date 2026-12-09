@@ -114,6 +114,12 @@ export function initRack({ shopUrl, productUrls }) {
     if (btbNote) btbNote.hidden = line !== "by-the-blood";
   }
 
+  // Some pieces (the art tees) show their back print first in the rack and when opened.
+  function startViewOf(product, variant) {
+    const v = product && product.startView;
+    return v && variant && variant.images[v] ? v : "front";
+  }
+
   function variantOf(product) {
     return product.variants[Math.min(variantIndex, product.variants.length - 1)];
   }
@@ -142,7 +148,7 @@ export function initRack({ shopUrl, productUrls }) {
       .map((entry) => {
         const product = entry.product;
         const variant = product.variants[entry.variant];
-        const image = variant.images.front;
+        const image = variant.images[startViewOf(product, variant)] || variant.images.front;
         const name = variant.label || product.name;
         const label = `${name}, ${priceLabel(product)}${isBtb(variant) ? `, ${BTB_TAG}` : ""}`;
         return `<button type="button" class="rack-item${isBtb(variant) ? " is-btb" : ""}" data-open="${product.id}" data-variant-index="${entry.variant}" data-shape="${product.shape}" data-hang="${product.hang}" aria-label="${escapeHtml(label)}">
@@ -360,7 +366,7 @@ export function initRack({ shopUrl, productUrls }) {
     if (found < 0) found = items.findIndex((entry) => entry.product.id === id);
     index = found >= 0 ? found : 0;
     variantIndex = items[index] ? items[index].variant : 0;
-    view = "front";
+    view = items[index] ? startViewOf(items[index].product, items[index].product.variants[variantIndex]) : "front";
     size = "";
     mode = "focus";
     focus.hidden = false;
@@ -380,7 +386,7 @@ export function initRack({ shopUrl, productUrls }) {
     const apply = () => {
       index = (index + direction + items.length) % items.length;
       variantIndex = items[index].variant;
-      view = "front";
+      view = startViewOf(items[index].product, items[index].product.variants[variantIndex]);
       size = "";
       renderFocus();
       frame.classList.remove(leave);

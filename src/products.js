@@ -79,6 +79,261 @@ export const products = [
     ],
   },
   {
+    id: "creation-of-adam-tee",
+    name: "Creation of Adam Tee",
+    collection: "shirts",
+    price: 38,
+    url: "",
+    shape: "tee",
+    hang: "hanger",
+    startView: "back",
+    description:
+      "Michelangelo's The Creation of Adam (c. 1511, Sistine Chapel ceiling) across the whole back, printed from a museum scan. Plain front, with a small God Speed line under the art. Public-domain artwork.",
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    views: [
+      { id: "front", label: "Front" },
+      { id: "back", label: "Back" },
+    ],
+    variants: [
+      {
+        id: "black",
+        line: "god-speed",
+        name: "Black",
+        swatch: "#161616",
+        images: {
+          front: { file: "tee-art-black-front", w: 949, h: 1200 },
+          back: { file: "tee-art-creation-of-adam-black-back", w: 941, h: 1200 },
+        },
+        hotspots: {
+          back: [
+            { x: 26, y: 28.4, label: "Artist & title header", tip: "right" },
+            { x: 74, y: 39.5, label: "Museum-scan print", tip: "left" },
+          ],
+        },
+      },
+      {
+        id: "cream",
+        line: "god-speed",
+        name: "Cream",
+        swatch: "#EDE6D6",
+        images: {
+          front: { file: "tee-art-cream-front", w: 948, h: 1200 },
+          back: { file: "tee-art-creation-of-adam-cream-back", w: 951, h: 1200 },
+        },
+        hotspots: {
+          back: [
+            { x: 26, y: 28.4, label: "Artist & title header", tip: "right" },
+            { x: 74, y: 39.5, label: "Museum-scan print", tip: "left" },
+          ],
+        },
+      },
+    ],
+  },
+  {
+    id: "ascension-mengs-tee",
+    name: "Ascension Tee (Mengs)",
+    collection: "shirts",
+    price: 38,
+    url: "",
+    shape: "tee",
+    hang: "hanger",
+    startView: "back",
+    description:
+      "The Ascension composition by Anton Raphael Mengs (c. 1751–56), shown in Gaston Lenthe's 1858 altarpiece copy and credited \"after Mengs\" under the title. Plain front, with a small God Speed line under the art. Public-domain artwork.",
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    views: [
+      { id: "front", label: "Front" },
+      { id: "back", label: "Back" },
+    ],
+    variants: [
+      {
+        id: "black",
+        line: "god-speed",
+        name: "Black",
+        swatch: "#161616",
+        images: {
+          front: { file: "tee-art-black-front", w: 949, h: 1200 },
+          back: { file: "tee-art-ascension-mengs-black-back", w: 941, h: 1200 },
+        },
+        hotspots: {
+          back: [
+            { x: 26, y: 28.4, label: "Artist & title header", tip: "right" },
+            { x: 74, y: 46, label: "Museum-scan print", tip: "left" },
+          ],
+        },
+      },
+      {
+        id: "cream",
+        line: "god-speed",
+        name: "Cream",
+        swatch: "#EDE6D6",
+        images: {
+          front: { file: "tee-art-cream-front", w: 948, h: 1200 },
+          back: { file: "tee-art-ascension-mengs-cream-back", w: 951, h: 1200 },
+        },
+        hotspots: {
+          back: [
+            { x: 26, y: 28.4, label: "Artist & title header", tip: "right" },
+            { x: 74, y: 46, label: "Museum-scan print", tip: "left" },
+          ],
+        },
+      },
+    ],
+  },
+  {
+    id: "transfiguration-tee",
+    name: "Transfiguration Tee",
+    collection: "shirts",
+    price: 38,
+    url: "",
+    shape: "tee",
+    hang: "hanger",
+    startView: "back",
+    description:
+      "Gerard David's The Transfiguration (c. 1500–05, Church of Our Lady, Bruges) printed on the back from a museum scan. Plain front, with a small God Speed line under the art. Public-domain artwork.",
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    views: [
+      { id: "front", label: "Front" },
+      { id: "back", label: "Back" },
+    ],
+    variants: [
+      {
+        id: "black",
+        line: "god-speed",
+        name: "Black",
+        swatch: "#161616",
+        images: {
+          front: { file: "tee-art-black-front", w: 949, h: 1200 },
+          back: { file: "tee-art-transfiguration-black-back", w: 941, h: 1200 },
+        },
+        hotspots: {
+          back: [
+            { x: 26, y: 28.4, label: "Artist & title header", tip: "right" },
+            { x: 74, y: 46, label: "Museum-scan print", tip: "left" },
+          ],
+        },
+      },
+      {
+        id: "cream",
+        line: "god-speed",
+        name: "Cream",
+        swatch: "#EDE6D6",
+        images: {
+          front: { file: "tee-art-cream-front", w: 948, h: 1200 },
+          back: { file: "tee-art-transfiguration-cream-back", w: 951, h: 1200 },
+        },
+        hotspots: {
+          back: [
+            { x: 26, y: 28.4, label: "Artist & title header", tip: "right" },
+            { x: 74, y: 46, label: "Museum-scan print", tip: "left" },
+          ],
+        },
+      },
+    ],
+  },
+  {
+    id: "four-twenty-elders-tee",
+    name: "Four & Twenty Elders Tee",
+    collection: "shirts",
+    price: 38,
+    url: "",
+    shape: "tee",
+    hang: "hanger",
+    startView: "back",
+    description:
+      "William Blake's The Four and Twenty Elders Casting their Crowns before the Divine Throne (c. 1803–05, Tate) on the back, from a museum scan. Plain front, with a small God Speed line under the art. Public-domain artwork.",
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    views: [
+      { id: "front", label: "Front" },
+      { id: "back", label: "Back" },
+    ],
+    variants: [
+      {
+        id: "black",
+        line: "god-speed",
+        name: "Black",
+        swatch: "#161616",
+        images: {
+          front: { file: "tee-art-black-front", w: 949, h: 1200 },
+          back: { file: "tee-art-four-twenty-elders-black-back", w: 941, h: 1200 },
+        },
+        hotspots: {
+          back: [
+            { x: 26, y: 28.4, label: "Artist & title header", tip: "right" },
+            { x: 74, y: 46, label: "Museum-scan print", tip: "left" },
+          ],
+        },
+      },
+      {
+        id: "cream",
+        line: "god-speed",
+        name: "Cream",
+        swatch: "#EDE6D6",
+        images: {
+          front: { file: "tee-art-cream-front", w: 948, h: 1200 },
+          back: { file: "tee-art-four-twenty-elders-cream-back", w: 951, h: 1200 },
+        },
+        hotspots: {
+          back: [
+            { x: 26, y: 28.4, label: "Artist & title header", tip: "right" },
+            { x: 74, y: 46, label: "Museum-scan print", tip: "left" },
+          ],
+        },
+      },
+    ],
+  },
+  {
+    id: "ascension-rembrandt-tee",
+    name: "Ascension of Christ Tee (Rembrandt)",
+    collection: "shirts",
+    price: 38,
+    url: "",
+    shape: "tee",
+    hang: "hanger",
+    startView: "back",
+    description:
+      "Rembrandt's The Ascension of Christ (1636, Alte Pinakothek, Munich) on the back, from a sharp museum scan. Plain front, with a small God Speed line under the art. Public-domain artwork.",
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    views: [
+      { id: "front", label: "Front" },
+      { id: "back", label: "Back" },
+    ],
+    variants: [
+      {
+        id: "black",
+        line: "god-speed",
+        name: "Black",
+        swatch: "#161616",
+        images: {
+          front: { file: "tee-art-black-front", w: 949, h: 1200 },
+          back: { file: "tee-art-ascension-rembrandt-black-back", w: 941, h: 1200 },
+        },
+        hotspots: {
+          back: [
+            { x: 26, y: 28.4, label: "Artist & title header", tip: "right" },
+            { x: 74, y: 46, label: "Museum-scan print", tip: "left" },
+          ],
+        },
+      },
+      {
+        id: "cream",
+        line: "god-speed",
+        name: "Cream",
+        swatch: "#EDE6D6",
+        images: {
+          front: { file: "tee-art-cream-front", w: 948, h: 1200 },
+          back: { file: "tee-art-ascension-rembrandt-cream-back", w: 951, h: 1200 },
+        },
+        hotspots: {
+          back: [
+            { x: 26, y: 28.4, label: "Artist & title header", tip: "right" },
+            { x: 74, y: 46, label: "Museum-scan print", tip: "left" },
+          ],
+        },
+      },
+    ],
+  },
+  {
     id: "cargo-pant",
     name: "Workshop Cargo Pant",
     collection: "pants",
@@ -421,6 +676,18 @@ export const XL_FILES = new Set([
   "shirt-cream-tee-back",
   "shirt-cream-tee-front",
   "shirt-red-tee-front",
+  "tee-art-ascension-mengs-black-back",
+  "tee-art-ascension-mengs-cream-back",
+  "tee-art-ascension-rembrandt-black-back",
+  "tee-art-ascension-rembrandt-cream-back",
+  "tee-art-black-front",
+  "tee-art-cream-front",
+  "tee-art-creation-of-adam-black-back",
+  "tee-art-creation-of-adam-cream-back",
+  "tee-art-four-twenty-elders-black-back",
+  "tee-art-four-twenty-elders-cream-back",
+  "tee-art-transfiguration-black-back",
+  "tee-art-transfiguration-cream-back",
   "top-cream-crewneck-back",
   "top-cream-crewneck-front",
 ]);
